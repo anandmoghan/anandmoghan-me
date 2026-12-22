@@ -1,0 +1,35 @@
+# Dependencies
+/node_modules/
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Shared styles and fonts, copied from @anandmoghan/global-design by copy-design-assets
+/public/global/
+
+# Environment and credentials
+.env*
+!.env.example
+*.pem
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+application_default_credentials.json
+
+# Notes and local media: working material, never published from this repo
+/content/research/
+/content/media/
+
+# Firebase CLI
+/.firebase/
+*-debug.log
+
+# Misc
+.DS_Store
+npm-debug.log*
+.idea/
+.vscode/
+.claude/

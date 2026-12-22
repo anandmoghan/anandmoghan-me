@@ -1,0 +1,47 @@
+{
+  "name": "anandmoghan-me-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal site and blog of Anand Mohan",
+  "author": "Anand Mohan",
+  "license": "MIT",
+  "scripts": {
+    "predev": "copy-design-assets",
+    "dev": "next dev",
+    "prebuild": "copy-design-assets",
+    "build": "next build",
+    "postbuild": "tsx scripts/externalize-inline-scripts.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --conditions=react-server --import tsx --test tests/*.test.ts",
+    "upload-media": "tsx --env-file-if-exists=.env.local scripts/upload-media.ts",
+    "generate-favicons": "node scripts/generate-favicons.mjs",
+    "deploy": "npm run build && firebase deploy --only hosting"
+  },
+  "dependencies": {
+    "@anandmoghan/global-design": "github:anandmoghan/global-design#v1.0.0",
+    "firebase": "^10.14.1",
+    "firebase-admin": "^13.8.0",
+    "highlight.js": "11.11.1",
+    "katex": "0.16.27",
+    "next": "16.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "25.9.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.23",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "16.1.2",
+    "firebase-tools": "^15.33.0",
+    "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3"
+  }
+}
