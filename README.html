@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>anandmoghan-me-site: source of anandmoghan.me</title>
+  <link rel="stylesheet"
+    href="https://global.anandmoghan.me/styles/standalone.css">
+</head>
+<body class="prose">
+  <header>
+    <h1>anandmoghan-me-site</h1>
+    <p>
+      Source of <a href="https://anandmoghan.me">anandmoghan.me</a>, my personal site and blog.
+    </p>
+  </header>
+  <main>
+    <section id="what">
+      <h2>What it is</h2>
+      <p>
+        A static Next.js export with posts written by hand in HTML.
+        Shared styles, fonts and components come from
+        <a href="https://github.com/anandmoghan/global-design">global-design</a>.
+        Comments and accounts use Firebase from the browser.
+      </p>
+    </section>
+    <section id="run">
+      <h2>Run it</h2>
+      <p>
+        Copy <code>.env.example</code> to <code>.env.local</code> and fill in a Firebase web config.
+        The browser code needs it for sessions, comments and view counts.
+      </p>
+      <pre><code class="language-bash">npm install
+npm run dev
+npm run build
+npm run typecheck &amp;&amp; npm run lint &amp;&amp; npm test</code></pre>
+    </section>
+    <section id="layout">
+      <h2>Layout</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Path</th><th>What</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>app/</code></td>
+              <td>Routes.</td>
+            </tr>
+            <tr>
+              <td><code>components/</code>, <code>lib/</code></td>
+              <td>UI by area, and the post renderer, Firebase and media code.</td>
+            </tr>
+            <tr>
+              <td><code>content/posts/</code></td>
+              <td>One folder per post: <code>post.json</code> and numbered HTML sections.</td>
+            </tr>
+            <tr>
+              <td><code>content/fragments/</code></td>
+              <td>Blocks shared between posts.</td>
+            </tr>
+            <tr>
+              <td><code>scripts/</code>, <code>tests/</code></td>
+              <td>Build step, media upload, favicons, and the tests.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The post model, writing guide and security notes are in <code>CLAUDE.md</code>.
+      </p>
+    </section>
+    <section id="licence">
+      <h2>Licence</h2>
+      <p>
+        MIT, see <code>LICENSE</code>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
