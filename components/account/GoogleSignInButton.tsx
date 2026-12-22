@@ -56,7 +56,7 @@ export function GoogleSignInButton() {
         {busy ? <ButtonSpinner /> : <GoogleMark />}
         {busy ? 'Signing in...' : 'Continue with Google'}
       </button>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
     </div>
   );
 }

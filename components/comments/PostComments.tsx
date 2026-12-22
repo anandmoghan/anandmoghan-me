@@ -123,7 +123,7 @@ function CommentItem({ comment, mine, isAdmin, onEdit, onToggleHidden, onDelete 
           </button>
         </div>
       )}
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
     </li>
   );
 }
@@ -165,7 +165,7 @@ export function PostComments({ slug }: { slug: string }) {
       {loading ? (
         <p className="text-sm text-muted">Loading comments...</p>
       ) : error ? (
-        <p className="text-sm text-destructive">{error}</p>
+        <p className="text-sm text-destructive" role="alert">{error}</p>
       ) : comments.length === 0 ? (
         <p className="text-sm text-muted">No comments yet.</p>
       ) : (
@@ -222,7 +222,7 @@ export function PostComments({ slug }: { slug: string }) {
               )}
             </p>
           </div>
-          {formError && <p className="text-sm text-destructive">{formError}</p>}
+          {formError && <p className="text-sm text-destructive" role="alert">{formError}</p>}
           <button type="submit" className="btn btn--primary" disabled={submitting || !body.trim() || !displayName}>
             {submitting ? 'Posting...' : 'Post comment'}
           </button>

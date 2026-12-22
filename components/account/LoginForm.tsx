@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ButtonSpinner, Field, Spinner } from '@anandmoghan/global-design/react'
 import { useAuth } from '@/components/providers/AuthProvider'
@@ -21,6 +22,7 @@ export function LoginForm() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
 
   // The one way out of this page: any sign-in below, or arriving already signed in.
   const signedIn = !!user && !isAnonymous
@@ -71,10 +73,14 @@ export function LoginForm() {
     else setNotice(RESET_NEUTRAL_NOTICE)
   }
 
+  // The clicked button goes away with its mode, so focus moves to the new heading.
   const switchMode = (next: 'signin' | 'signup' | 'reset') => {
-    setMode(next)
-    setError(null)
-    setNotice(null)
+    flushSync(() => {
+      setMode(next)
+      setError(null)
+      setNotice(null)
+    })
+    heading.current?.focus()
   }
 
   const submitLabel = mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Reset password'
@@ -84,7 +90,7 @@ export function LoginForm() {
     <div className="site-container app-page flex-1">
       <div className="w-full max-w-sm">
         <div className="mb-5">
-          <h1 className="app-title">{submitLabel}</h1>
+          <h1 ref={heading} tabIndex={-1} className="app-title">{submitLabel}</h1>
           <p className="app-sub">
             Sign in or create an account.
           </p>
@@ -105,7 +111,7 @@ export function LoginForm() {
                   required
                 />
                 {notice && <p className="text-sm" role="status">{notice}</p>}
-                {error && <p className="text-sm text-destructive">{error}</p>}
+                {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
                 <button
                   type="submit"
                   disabled={submitting}
@@ -162,7 +168,7 @@ export function LoginForm() {
                 required
                 minLength={6}
               />
-              {error && <p className="text-sm text-destructive">{error}</p>}
+              {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
               <button
                 type="submit"
                 disabled={submitting}
