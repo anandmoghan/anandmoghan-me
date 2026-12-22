@@ -10,6 +10,8 @@ export const INLINE_DIR = "/_next/static/chunks/inline";
 const SCRIPT = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g;
 const RUN_GAP = /^\s*$/;
 const DATA_BLOCK = /^\s+type="application\/ld\+json"$/;
+/** React's bootstrap script (the Turbopack runtime entry). React may refer to it by id, so it keeps the id. */
+const BOOTSTRAP = /^\s+id="_R_"$/;
 
 interface Externalized {
   html: string;
@@ -19,8 +21,9 @@ interface Externalized {
 
 /**
  * Moves every inline script of a page into external files. JSON-LD data blocks stay inline (the browser
- * never runs them, so CSP does not apply). Any other inline script with attributes is an error: it would
- * be blocked at runtime, so it should be moved to a file at the source.
+ * never runs them, so CSP does not apply). React's bootstrap script gets a file of its own. Any other
+ * inline script with attributes is an error: it would be blocked at runtime, so it should be moved to a
+ * file at the source.
  */
 export function externalizeInlineScripts(html: string): Externalized {
   const files = new Map<string, string>();
@@ -30,12 +33,16 @@ export function externalizeInlineScripts(html: string): Externalized {
   let gaps = "";
   let cursor = 0;
 
-  const flush = () => {
-    if (!run.length) return;
-    const source = run.join("\n;\n");
+  const pushFile = (source: string, attrs: string) => {
     const name = `${INLINE_DIR}/${createHash("sha256").update(source).digest("hex").slice(0, 20)}.js`;
     files.set(name, source);
-    parts.push(`<script src="${name}"></script>`, gaps);
+    parts.push(`<script${attrs} src="${name}"></script>`);
+  };
+
+  const flush = () => {
+    if (!run.length) return;
+    pushFile(run.join("\n;\n"), "");
+    parts.push(gaps);
     run = [];
     gaps = "";
   };
@@ -44,7 +51,8 @@ export function externalizeInlineScripts(html: string): Externalized {
     const [whole, attrs = "", body] = m;
     const start = m.index;
     const inline = !/\ssrc=/.test(attrs) && body.trim() !== "";
-    const executable = inline && !DATA_BLOCK.test(attrs);
+    const bootstrap = inline && BOOTSTRAP.test(attrs);
+    const executable = inline && !bootstrap && !DATA_BLOCK.test(attrs);
     if (executable && attrs !== "") {
       throw new Error(`Inline script with attributes ${attrs.trim()}: move it to a file`);
     }
@@ -59,6 +67,8 @@ export function externalizeInlineScripts(html: string): Externalized {
     parts.push(between);
     if (executable) {
       run.push(body);
+    } else if (bootstrap) {
+      pushFile(body, attrs);
     } else {
       parts.push(whole);
     }

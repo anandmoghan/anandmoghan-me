@@ -28,6 +28,13 @@ test("JSON-LD blocks and external scripts stay as they are", () => {
   assert.deepEqual(externalizeInlineScripts(html), { html, files: new Map() });
 });
 
+test("React's bootstrap script gets its own file and keeps its id", () => {
+  const { html, files } = externalizeInlineScripts('<script>a()</script><script id="_R_">boot()</script><script>b()</script>');
+  const [first, bootstrap, last] = [...files.entries()];
+  assert.deepEqual([first[1], bootstrap[1], last[1]], ["a()", "boot()", "b()"]);
+  assert.equal(html, `<script src="${first[0]}"></script><script id="_R_" src="${bootstrap[0]}"></script><script src="${last[0]}"></script>`);
+});
+
 test("an inline script with attributes fails the build", () => {
   assert.throws(() => externalizeInlineScripts('<script id="x">run()</script>'), /move it to a file/);
 });
