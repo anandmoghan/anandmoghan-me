@@ -167,9 +167,14 @@ function validateSection(html: string, file: string): void {
   if (!/<\/section>$/.test(trimmed)) {
     throw new Error(`${rel(file)}: fragment must end with </section>`);
   }
-  if (!/<h2\b/.test(trimmed)) {
-    throw new Error(`${rel(file)}: fragment must contain an <h2>`);
+  const markup = trimmed.replace(PROTECTED_RE, ' ');
+  if (markup.match(/<section\b/g)?.length !== 1) {
+    throw new Error(`${rel(file)}: fragment must hold exactly one <section>`);
   }
+  const h2 = markup.match(/<h2\b[^>]*>/g) ?? [];
+  if (h2.length !== 1) throw new Error(`${rel(file)}: fragment must hold exactly one <h2>`);
+  if (/\sid=/.test(h2[0])) throw new Error(`${rel(file)}: the <h2> takes its id from the section`);
+  if (/<h1\b/.test(markup)) throw new Error(`${rel(file)}: no <h1>; the page header renders the title`);
 }
 
 // Section fragments are NN-name.html files, ordered by their numeric prefix.
