@@ -3,9 +3,67 @@
    its prose.css and shared components (.btn, .chip, .badge, .inp, ...) from ui.css and app.css. All
    are linked in app/layout.tsx. This file only holds the site-specific glue. */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Imported without cascade layers: the shared stylesheets are linked unlayered, so a layered utility
+   would lose to every one of their rules, whatever its specificity. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css" source(none);
+
+@source "./";
+@source "../components";
+@source "../node_modules/@anandmoghan/global-design/react";
+
+/* Hover styles also apply after a tap on touch screens. */
+@custom-variant hover (&:hover);
+/* The theme class set by ThemeProvider, not the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The shared tokens as utilities. They follow the light and dark theme because each one stays a
+   var(); `reference` keeps Tailwind from declaring variables that tokens.css already owns.
+   `accent` is the fill (bg-accent), `accent-ink` is the text-safe colour. */
+@theme inline reference {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-danger: var(--danger);
+
+  /* Short names used by the shared components. */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-subtle: var(--surface-2);
+  --color-muted: var(--ink-3);
+  --color-muted-foreground: var(--ink);
+  --color-border: var(--rule);
+  --color-accent: var(--accent-fill);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-foreground: var(--on-accent);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--on-danger);
+  --color-success: var(--ok);
+  --color-success-foreground: var(--paper);
+
+  /* Only things that float (sheets, menus) carry a shadow. */
+  --shadow-float: var(--shadow-float);
+
+  /* One 2px radius for every surface; rounded-full stays round. */
+  --radius: var(--r);
+  --radius-xs: var(--r);
+  --radius-sm: var(--r);
+  --radius-md: var(--r);
+  --radius-lg: var(--r);
+  --radius-xl: var(--r);
+  --radius-2xl: var(--r);
+  --radius-3xl: var(--r);
+}
 
 html {
   overflow-y: auto;

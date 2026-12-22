@@ -57,7 +57,7 @@ export default function PrivacyPage() {
 
           <div className="space-y-10">
             <Section id="glance" title="At a glance">
-              <div className="settings-rows !border-t-0">
+              <div className="settings-rows border-t-0!">
                 <GlanceGroup title="Always stored" items={ALWAYS} />
                 <GlanceGroup title="Stored only with analytics on" items={WITH_ANALYTICS} />
                 <GlanceGroup title="Never stored" items={NEVER} />

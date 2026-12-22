@@ -187,7 +187,7 @@ export function AccountView() {
         <>
           <Identity />
           <Section title="Privacy" className="mb-8 mt-8">
-            <div className="settings-rows !border-t-0">
+            <div className="settings-rows border-t-0!">
               <AnalyticsSwitch linkToPrivacy />
             </div>
           </Section>

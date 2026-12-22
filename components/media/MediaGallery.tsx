@@ -29,7 +29,7 @@ export default function MediaGallery({ images }: { images: MediaAsset[] }) {
             onClick={() => setSelected(image)}
           >
             <ResponsiveImage src={image.publicUrl} alt={image.filename} className="h-64 w-full object-cover" />
-            <span className="absolute inset-0 flex items-end bg-black bg-opacity-0 transition-opacity group-hover:bg-opacity-30">
+            <span className="absolute inset-0 flex items-end bg-black/0 transition-opacity group-hover:bg-black/30">
               <span className="truncate p-4 text-sm font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                 {image.filename}
               </span>
@@ -40,7 +40,7 @@ export default function MediaGallery({ images }: { images: MediaAsset[] }) {
 
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={selected.filename}

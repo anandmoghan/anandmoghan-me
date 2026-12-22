@@ -71,6 +71,11 @@ Research notes for a post are working material: keep them outside this repositor
   A component a post needs that the shared CSS lacks goes there too, never into a post.
 - Site-only styles live in `app/globals.css` (chrome, code highlighting), `app/blog.css` (blog pages)
   and Tailwind, all built on the shared tokens.
+- Tailwind 4 is configured in `app/globals.css` (`@theme` maps the shared tokens to utilities), and is
+  imported without cascade layers because the shared stylesheets are unlayered and linked after it: a
+  shared class wins over a plain utility for the same property (`.btn` keeps its `display` and padding).
+  `space-y-*` has no specificity, so a child with its own margin (`.lbl`) needs `[&>*+*]:mt-4` instead.
+- TypeScript stays below 6.1 until `eslint-config-next` supports newer versions.
 
 ## Build, test, deploy
 

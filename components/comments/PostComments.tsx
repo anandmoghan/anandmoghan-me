@@ -157,7 +157,7 @@ export function PostComments({ slug }: { slug: string }) {
   };
 
   return (
-    <section id="comments" aria-labelledby="comments-heading" className="sect mt-12 space-y-4 print:hidden">
+    <section id="comments" aria-labelledby="comments-heading" className="sect mt-12 print:hidden [&>*+*]:mt-4">
       <h2 id="comments-heading" className="lbl">
         Comments{comments.length > 0 ? ` (${comments.length})` : ''}
       </h2>
