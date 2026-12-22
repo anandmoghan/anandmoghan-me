@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -49,21 +49,40 @@ test("no path overrides the site-wide Permissions-Policy", () => {
   assert.deepEqual(overrides, []);
 });
 
+const hosting: {
+  redirects: { source?: string; regex?: string; destination: string; type: number }[];
+  rewrites: { source?: string; regex?: string; destination?: string }[];
+} = JSON.parse(readFileSync(path.join(root, "firebase.json"), "utf8")).hosting;
+
+function redirect(url: string): string | null {
+  for (const { source, regex, destination } of hosting.redirects) {
+    if (source === url) return destination;
+    const match = regex && new RegExp(regex).exec(url);
+    if (match) return destination.replace(":1", match[1]);
+  }
+  return null;
+}
+
 test("old app addresses redirect to apps.anandmoghan.me without the /apps prefix", () => {
-  const redirects: { source?: string; regex?: string; destination: string }[] = JSON.parse(
-    readFileSync(path.join(root, "firebase.json"), "utf8"),
-  ).hosting.redirects;
-  const target = (url: string) => {
-    for (const { source, regex, destination } of redirects) {
-      if (source === url) return destination;
-      const match = regex && new RegExp(regex).exec(url);
-      if (match) return destination.replace(":1", match[1]);
-    }
-    return null;
-  };
-  assert.equal(target("/apps"), "https://apps.anandmoghan.me/");
-  assert.equal(target("/apps/one/two/three"), "https://apps.anandmoghan.me/one/two/three");
-  assert.equal(target("/settings"), "https://apps.anandmoghan.me/settings");
-  assert.equal(target("/notifications"), "https://apps.anandmoghan.me/notifications");
-  assert.equal(target("/posts"), null);
+  assert.equal(redirect("/apps"), "https://apps.anandmoghan.me/");
+  assert.equal(redirect("/apps/one"), "https://apps.anandmoghan.me/one");
+  assert.equal(redirect("/apps/one/two/three"), "https://apps.anandmoghan.me/one/two/three");
+  assert.equal(redirect("/apps/one/two/file.pdf"), "https://apps.anandmoghan.me/one/two/file.pdf");
+  assert.equal(redirect("/settings"), "https://apps.anandmoghan.me/settings");
+  assert.equal(redirect("/notifications"), "https://apps.anandmoghan.me/notifications");
+  assert.equal(redirect("/posts"), null);
+});
+
+test("redirects to the apps host are temporary, so browsers do not cache them", () => {
+  const moved = hosting.redirects.filter(({ destination }) => destination.startsWith("https://apps."));
+  assert.ok(moved.length > 0);
+  for (const { type, destination } of moved) assert.equal(type, 302, destination);
+});
+
+test("old app service workers are replaced, not redirected: a redirected worker script never updates", () => {
+  const url = "/apps/one-sw.js";
+  assert.equal(redirect(url), null);
+  const rewrite = hosting.rewrites.find(({ regex }) => regex && new RegExp(regex).test(url));
+  assert.equal(rewrite?.destination, "/retired-app-sw.js");
+  assert.ok(existsSync(path.join(root, "public", "retired-app-sw.js")));
 });

@@ -17,22 +17,22 @@
       {
         "source": "/apps",
         "destination": "https://apps.anandmoghan.me/",
-        "type": 301
+        "type": 302
       },
       {
-        "regex": "^/apps/(.+)$",
+        "regex": "^/apps/([^/.]+|[^/]+/.+)$",
         "destination": "https://apps.anandmoghan.me/:1",
-        "type": 301
+        "type": 302
       },
       {
         "source": "/settings",
         "destination": "https://apps.anandmoghan.me/settings",
-        "type": 301
+        "type": 302
       },
       {
         "source": "/notifications",
         "destination": "https://apps.anandmoghan.me/notifications",
-        "type": 301
+        "type": 302
       }
     ],
     "rewrites": [
@@ -42,6 +42,10 @@
           "functionId": "api",
           "region": "us-central1"
         }
+      },
+      {
+        "regex": "^/apps/[a-z]+-sw\\.js$",
+        "destination": "/retired-app-sw.js"
       }
     ],
     "headers": [
