@@ -101,6 +101,14 @@ async function hasAdminClaim(user: User): Promise<boolean> {
   }
 }
 
+// The server reads email_verified from the token, and a token issued before the visitor verified
+// still says false.
+async function syncClaims(user: User): Promise<void> {
+  const { claims } = await user.getIdTokenResult();
+  if (claims.email_verified !== true) await user.getIdToken(true);
+  if (await refreshClaims(user)) await user.getIdToken(true);
+}
+
 function errorCode(err: unknown): string | null {
   return err instanceof FirebaseError ? err.code : null;
 }
@@ -123,7 +131,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await syncUserDoc(user);
       // Claims need a verified email (the server refuses others).
-      if (!user.isAnonymous && user.emailVerified && (await refreshClaims(user))) await user.getIdToken(true);
+      if (!user.isAnonymous && user.emailVerified) await syncClaims(user);
     } catch (err) {
       console.error('Session sync failed', err);
     }
@@ -235,7 +243,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } else {
       user = (await createUserWithEmailAndPassword(auth, email, password)).user;
     }
-    if (name) await updateProfile(user, { displayName: name });
+    if (name) {
+      await updateProfile(user, { displayName: name });
+      // The profile sync ran when the account was linked, before it had this name.
+      const nickname = toNickname(name);
+      if (nickname) await setDoc(doc(getDb(), 'users', user.uid), { displayName: nickname }, { merge: true });
+    }
     await sendEmailVerification(user);
     await finishLink(user);
     return 'linked';
@@ -250,8 +263,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const current = getFirebaseAuth().currentUser;
     if (!current) return;
     await current.reload();
-    if (!current.isAnonymous && current.emailVerified) await refreshClaims(current);
-    await current.getIdToken(true);
+    if (!current.isAnonymous && current.emailVerified) await syncClaims(current);
     await loadSession(current);
   };
 

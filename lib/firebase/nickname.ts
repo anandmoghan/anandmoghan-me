@@ -2,9 +2,8 @@
 // The pattern matches the Firestore rule for users/{uid}: 2 to 30 characters of
 // letters, numbers, spaces, - and _, with no space at either end.
 
-export const NICKNAME_MIN = 2;
 export const NICKNAME_MAX = 30;
-export const NICKNAME_PATTERN = /^[A-Za-z0-9_-][A-Za-z0-9 _-]{0,28}[A-Za-z0-9_-]$/;
+const NICKNAME_PATTERN = /^[A-Za-z0-9_-][A-Za-z0-9 _-]{0,28}[A-Za-z0-9_-]$/;
 export const NICKNAME_RULE = 'Use 2 to 30 letters, numbers, spaces, - or _.';
 
 // Names the site generated itself; an account's own name replaces these.
