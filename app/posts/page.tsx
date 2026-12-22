@@ -1,6 +1,7 @@
 import { getAllPosts } from '@/lib/posts';
 import PostsBrowser from '@/components/posts/PostsBrowser';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Posts",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Posts - Anand Mohan",
     description: "Technical blog posts on AI, machine learning, speech recognition, and deep learning.",
-    url: "https://anandmoghan.me/posts",
+    url: `${SITE_URL}/posts`,
     siteName: "Anand Mohan",
     locale: "en_US",
     type: "website",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     description: "Technical blog posts on AI, machine learning, speech recognition, and deep learning.",
   },
   alternates: {
-    canonical: "https://anandmoghan.me/posts"
+    canonical: `${SITE_URL}/posts`
   }
 };
 

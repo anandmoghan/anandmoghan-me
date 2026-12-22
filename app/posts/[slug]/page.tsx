@@ -13,6 +13,7 @@ import { PostComments } from '@/components/comments/PostComments';
 import { ReadingTracker } from '@/components/reading/ReadingTracker';
 import { ReadNext, type ReadNextPost } from '@/components/reading/ReadNext';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;
@@ -36,8 +37,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     };
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://anandmoghan.me';
-  const postUrl = `${baseUrl}/posts/${slug}`;
+  const postUrl = `${SITE_URL}/posts/${slug}`;
 
   // Add noindex for unpublished posts
   const robotsConfig = post.published 
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       tags: post.tags.map(tag => tag.name),
       images: [
         {
-          url: `${baseUrl}/og-image.png`,
+          url: `${SITE_URL}/og-image.png`,
           width: 1200,
           height: 630,
           alt: "Anand Mohan - Applied Scientist at Amazon AGI",
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       title: post.title,
       description: post.excerpt,
       creator: "@anandmoghan",
-      images: [`${baseUrl}/og-image.png`],
+      images: [`${SITE_URL}/og-image.png`],
     },
     alternates: {
       canonical: postUrl

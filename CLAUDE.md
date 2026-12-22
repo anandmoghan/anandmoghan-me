@@ -86,7 +86,8 @@ npm run typecheck && npm run lint && npm test
 npm run deploy       # build + Firebase Hosting deploy (confirm with the owner first)
 ```
 
-Copy `.env.example` to `.env.local` and fill in the Firebase web config first. The media page lists the
+Copy `.env.example` to `.env.local` and fill in the Firebase web config first; the build fails without
+it. A blank `NEXT_PUBLIC_GA_ID` builds the site without Google Analytics. The media page lists the
 bucket at build time and needs Google credentials; without them it builds empty.
 `next`, `react`, `react-dom`, `katex` and `highlight.js` are pinned exactly: a bump can change the
 rendered posts or add inline scripts, so compare `out/` before and after.
@@ -100,6 +101,13 @@ Deploys cover hosting only. The `/api/**` routes and the database rules are depl
   (`ConsentProvider`). Anything new that records a visit must check it, and `/privacy` must say so.
 - `/account` holds the nickname, the analytics choice and Delete my data.
 - Comments are plain text. Raw HTML is rendered only for posts and JSON-LD; `npm test` enforces it.
+
+## Old app addresses
+
+The apps moved to https://apps.anandmoghan.me. `firebase.json` redirects `/apps/...` there with one
+generic rule; never list app names here. The redirects are 302 until the move is proven. An old
+service worker script (`/apps/<id>-sw.js`) is not redirected, because a browser refuses a redirected
+worker update: it is served `public/retired-app-sw.js`, which removes the old worker and its caches.
 
 ## Security headers
 

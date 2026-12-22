@@ -1,5 +1,6 @@
 import { getPublicMedia } from '@/lib/media';
 import MediaGallery from '@/components/media/MediaGallery';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata = {
   title: 'Media Gallery',
@@ -7,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Media Gallery - Anand Mohan',
     description: 'Browse photos and documents from Anand Mohan\'s work and research.',
-    url: 'https://anandmoghan.me/media',
+    url: `${SITE_URL}/media`,
     siteName: 'Anand Mohan',
     locale: 'en_US',
     type: 'website',
@@ -18,7 +19,7 @@ export const metadata = {
     description: 'Browse photos and documents from Anand Mohan\'s work and research.',
   },
   alternates: {
-    canonical: 'https://anandmoghan.me/media'
+    canonical: `${SITE_URL}/media`
   }
 };
 

@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Section } from '@anandmoghan/global-design/react';
 import { AnalyticsSwitch } from '@/components/privacy/AnalyticsSwitch';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy',
   description: 'What anandmoghan.me stores about visitors and how to delete it.',
   alternates: {
-    canonical: 'https://anandmoghan.me/privacy',
+    canonical: `${SITE_URL}/privacy`,
   },
 };
 

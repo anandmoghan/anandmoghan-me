@@ -12,12 +12,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { NavProgress, ThemeProvider } from "@anandmoghan/global-design/react";
 import { ThemeSync } from "@/components/providers/ThemeSync";
 import { VisitLogger } from "@/components/privacy/VisitLogger";
+import { SITE_URL } from "@/lib/site";
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://anandmoghan.me';
-const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-4BFLN7Y3SY';
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Anand Mohan | Amazon AGI",
     template: "%s | Anand Mohan"
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://anandmoghan.me",
+    url: SITE_URL,
     siteName: "Anand Mohan",
     title: "Anand Mohan - Applied Scientist at Amazon AGI",
     description: "Applied Scientist at Amazon AGI specializing in Speech-to-Speech LLMs and AI research. M.Tech from IISc Bangalore, B.Tech from NIT Calicut. Based in United Kingdom. Expert in speech recognition, machine learning, and federated learning.",
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     }
   },
   alternates: {
-    canonical: "https://anandmoghan.me"
+    canonical: SITE_URL
   }
 };
 
@@ -164,7 +164,7 @@ export default function RootLayout({
                 "https://linkedin.com/in/anandmoghan",
                 "https://scholar.google.com/citations?user=D1KIt3cAAAAJ&hl=en"
               ],
-              url: "https://anandmoghan.me",
+              url: SITE_URL,
               description: "Applied Scientist at Amazon AGI specializing in Speech-to-Speech LLMs, incremental learning, and multilingual speech recognition"
             })
           }}
@@ -177,7 +177,7 @@ export default function RootLayout({
               "@type": "WebSite",
               name: "Anand Mohan",
               alternateName: "Anand Mohan | Applied Scientist at Amazon AGI",
-              url: "https://anandmoghan.me",
+              url: SITE_URL,
               description: "Personal website and blog of Anand Mohan, Applied Scientist at Amazon AGI",
               author: {
                 "@type": "Person",

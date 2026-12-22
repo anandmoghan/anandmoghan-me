@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Profile - Anand Mohan",
     description: "Applied Scientist at Amazon AGI. 7+ years of applied research in Speech and Language AI, leading continual learning and model alignment for production systems.",
-    url: "https://anandmoghan.me/profile",
+    url: `${SITE_URL}/profile`,
     siteName: "Anand Mohan",
     locale: "en_US",
     type: "profile",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     description: "Applied Scientist at Amazon AGI. 7+ years of applied research in Speech and Language AI.",
   },
   alternates: {
-    canonical: "https://anandmoghan.me/profile"
+    canonical: `${SITE_URL}/profile`
   }
 };
 

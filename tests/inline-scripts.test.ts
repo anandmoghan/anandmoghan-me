@@ -45,6 +45,11 @@ test("the same source gets the same file name on every page", () => {
   assert.deepEqual([...a.files.keys()], [...b.files.keys()]);
 });
 
+test("the built home page is titled with the site name", { skip: !existsSync(path.join(root, "out", "index.html")) && "no build in out/" }, () => {
+  const html = readFileSync(path.join(root, "out", "index.html"), "utf8");
+  assert.match(html, /<title>Home \| Anand Mohan<\/title>/);
+});
+
 test("the built pages carry no inline scripts", { skip: !existsSync(path.join(root, "out", "index.html")) && "no build in out/" }, () => {
   const html = readFileSync(path.join(root, "out", "index.html"), "utf8");
   assert.equal(externalizeInlineScripts(html).files.size, 0);
