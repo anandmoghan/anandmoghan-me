@@ -66,6 +66,7 @@ function redirect(url: string): string | null {
 test("old app addresses redirect to apps.anandmoghan.me without the /apps prefix", () => {
   assert.equal(redirect("/apps"), "https://apps.anandmoghan.me/");
   assert.equal(redirect("/apps/one"), "https://apps.anandmoghan.me/one");
+  assert.equal(redirect("/apps/one/"), "https://apps.anandmoghan.me/one/");
   assert.equal(redirect("/apps/one/two/three"), "https://apps.anandmoghan.me/one/two/three");
   assert.equal(redirect("/apps/one/two/file.pdf"), "https://apps.anandmoghan.me/one/two/file.pdf");
   assert.equal(redirect("/settings"), "https://apps.anandmoghan.me/settings");

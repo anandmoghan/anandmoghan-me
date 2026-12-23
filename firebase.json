@@ -20,7 +20,7 @@
         "type": 302
       },
       {
-        "regex": "^/apps/([^/.]+|[^/]+/.+)$",
+        "regex": "^/apps/([^/.]+/?|[^/]+/.+)$",
         "destination": "https://apps.anandmoghan.me/:1",
         "type": 302
       },
