@@ -18,7 +18,7 @@ content/
     post.json            {"title","excerpt","publishedAt","updatedAt"?,"tags","author"?,"published"?}
     10-introduction.html section fragments, ordered by numeric prefix (gaps of 10)
   fragments/<topic>/<name>.html   reusable blocks, pulled in with @include
-scripts/            inline-script externaliser (postbuild), media upload, favicon renderer
+scripts/            env check (prebuild), inline-script externaliser (postbuild), media upload, favicon renderer
 tests/              node:test files
 public/global/      styles and fonts copied from the design package; generated, not committed
 ```
